@@ -4,54 +4,51 @@
 [![rank](https://make.fun/badge/news-image-20261129/mamamuda-wikwik/news-image-29-nov/rank.svg)](https://make.fun/bounty/news-image-20261129)
 [![reward](https://make.fun/badge/news-image-20261129/mamamuda-wikwik/news-image-29-nov/reward.svg)](https://make.fun/bounty/news-image-20261129)
 
-A newspaper front page that sums up Sunday 29 November 2026's world news in a
-single 1024×1024 image — one lead story, four more top stories, and an
-"Also Today" ticker. Entry for the
+A broadsheet front page that sums up Sunday 29 November 2026's world news
+in a single 1024×1024 image — one lead story, four more top stories, and a
+"More Today" ticker. Entry for the
 [make.fun bounty "Sum up 29 November's world news in one image"](https://make.fun/bounty/news-image-20261129).
 
 ![The World — Sunday 29 November 2026](entry.png)
 
 ## What's in the image
 
-**Lead story — Netanyahu offers rival Eisenkot PM chair first in unity
-government bid.** Netanyahu has proposed an Israeli unity government in which
-rival Gadi Eisenkot would serve as prime minister first. Coalition talks are
-set for Sunday 29 November.
+**Lead story — Netanyahu offers rival Eisenkot the PM chair first.**
+Israel's prime minister proposes a unity government in which his rival
+takes the premiership first, as coalition talks continue.
 
-**More top stories:**
+**Myanmar — school airstrike kills at least 30.** A village school is hit
+in an airstrike, killing at least 30 people.
 
-- **Myanmar airstrike on village school kills at least 30** — Myanmar's
-  military bombed a village school, the opposition says; at least 30 people
-  are dead.
-- **10 killed, 100+ hurt in blast at Afghan school** — an explosion at a
-  school in eastern Afghanistan kills at least 10 and injures more than 100.
-- **5.0 quake rattles Los Angeles** — a 5.0-magnitude quake off the California
-  coast shakes Los Angeles; smoke is spotted at Chevron's El Segundo refinery.
-- **Spain votes in pivotal general election** — live results from Spain's 2026
-  general election, closely watched across Europe.
+**Afghanistan — 10 killed, 100+ hurt in a blast at a school.** A blast at
+a school in eastern Afghanistan kills 10 and injures more than 100.
 
-**Also today:** New Zealand election ends in deadlock, outsider becomes
-kingmaker; hackers breach US Air Force Cloud One platform; US Black Friday
-online spend rises 11% to a record $13.1bn; Davis Cup: Alcaraz powers Spain
-into the final; World Chess Championship Game 4: Gukesh vs Sindarov draw,
-level 2-2; Taiwan local elections: ruling DPP loses Taipei as KMT retains the
-capital.
+**United States — 5.0 quake rattles Los Angeles.** A magnitude 5.0 quake
+off California; smoke rises at the Chevron El Segundo refinery.
 
-## Files
+**Spain — votes in a pivotal general election.** Spaniards head to the
+polls, with live results through the day.
 
-- `entry.png` — the front page, 1024×1024, rendered with Pillow.
-- `render.py` — deterministic renderer for `entry.png` (DejaVu fonts, no
-  timestamps inside the image). Run `python3 render.py`.
-- `main.ts` — entrypoint. Validates `entry.png` (PNG signature, IHDR
-  1024×1024, chunk walk ending at IEND, under 1 MiB), copies it to the
-  output directory, and writes `report.txt` with its SHA-256. Stdlib-only
-  Node, deterministic: every run produces byte-identical output.
-  Run `node main.ts [output-dir]`.
+**More today:** New Zealand's election ends in deadlock with an outsider
+as kingmaker; hackers breach US Air Force Cloud One; US Black Friday
+online spend jumps 11% to a record $13.1bn; Alcaraz powers Spain into
+the Davis Cup final; Gukesh vs Sindarov draw in Game 4 of the World
+Chess Championship, level 2-2; Taiwan's DPP loses the Taipei mayoral
+race while the KMT retains the capital.
 
-## Sources
+Sources: Reuters, BBC, NYT, The Hindu, India Today, USGS.
 
-Reuters, BBC, NYT, The Hindu, India Today.
+## How it is made
 
-## License
+`main.ts` is the entrypoint. It carries the headlines and the page
+layout, hands them to an embedded Python/PIL renderer, and verifies the
+result — PNG signature, 1024×1024, and a printed sha256. The render is
+fully deterministic: the same input always produces the same bytes.
 
-MIT — see [LICENSE](LICENSE).
+```sh
+node main.ts            # writes entry.png in this directory
+node main.ts out.png    # writes the image to the given path
+```
+
+Requires Node 24 (it runs TypeScript directly) and Python 3 with Pillow
+for the drawing step. No network access, no clock, no randomness.
